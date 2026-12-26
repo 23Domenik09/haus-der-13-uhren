@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1b2440">
+<meta name="color-scheme" content="only light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Das Haus der dreizehn Uhren – Melanie &amp; Michael ermitteln</title>
+<script src="js/laden.js?v=202612260045"></script>
+<link rel="stylesheet" href="css/style.css?v=202612260045">
+<link rel="stylesheet" href="css/haus.css?v=202612260045">
+</head>
+<body>
+<div id="app">
+
+  <!-- Hauptmenü -->
+  <section id="menu" class="screen">
+    <div id="menu-bg"></div>
+    <div class="menu-box">
+      <h1 class="logo"><span class="logo-top">Das Haus der dreizehn Uhren</span><span class="logo-sub">Melanie &amp; Michael ermitteln · Teil&nbsp;2</span></h1>
+      <div class="menu-buttons">
+        <button id="m-continue" class="btn btn-gold" hidden>Weiterspielen</button>
+        <button id="m-new" class="btn btn-gold">Neues Spiel</button>
+        <button id="m-extras" class="btn" hidden>Extras</button>
+        <button id="m-intro" class="btn">Trailer ansehen</button>
+        <button id="m-sound" class="btn">Ton: an</button>
+        <button id="m-reset" class="btn btn-small" hidden>Spielstand löschen</button>
+      </div>
+      <p class="menu-foot">5 Kapitel · 31 Rätsel · Version 0.6</p>
+    </div>
+  </section>
+
+  <!-- Der zweite Brief (Anfang der Geschichte) -->
+  <section id="brief" class="screen" hidden></section>
+
+  <!-- Trailer -->
+  <section id="intro" class="screen" hidden>
+    <div id="intro-stage"></div>
+    <div id="intro-sub" class="subtitle"></div>
+    <button id="intro-skip" class="btn btn-small btn-skip">Überspringen ▸▸</button>
+  </section>
+
+  <!-- Spiel -->
+  <section id="game" class="screen" hidden>
+    <header id="topbar">
+      <nav id="trainmap" aria-label="Hausplan"></nav>
+      <div id="hud">
+        <div class="hud-item" id="hud-coins" title="Münzen"></div>
+        <div class="hud-item" id="hud-points" title="Punkte"></div>
+        <button id="btn-notebook" class="icon-btn" aria-label="Notizbuch"></button>
+        <button id="btn-sound" class="icon-btn" aria-label="Ton ein/aus"></button>
+        <button id="btn-menu" class="icon-btn" aria-label="Menü"></button>
+      </div>
+    </header>
+    <main id="stage">
+      <div id="scene-wrap">
+        <div id="scene"></div>
+        <div id="scene-title"></div>
+        <button id="objective-bar" type="button"></button>
+      </div>
+      <aside id="side"><div id="side-info"></div></aside>
+    </main>
+  </section>
+
+  <!-- Sprechblasen (auch über dem Brief) -->
+  <div id="dialog-block" hidden></div>
+  <div id="dialog" hidden>
+    <div class="dlg-portrait"></div>
+    <div class="dlg-bubble">
+      <div class="dlg-name"></div>
+      <div class="dlg-text"></div>
+      <div class="dlg-next">▼</div>
+    </div>
+  </div>
+
+  <div id="extras" class="overlay" hidden></div>
+  <div id="puzzle" class="overlay" hidden></div>
+  <div id="notebook" class="overlay" hidden></div>
+  <div id="solved" class="overlay" hidden></div>
+  <div id="modal" class="overlay" hidden></div>
+  <div id="toast" hidden></div>
+  <div id="rotate-hint"><div>📱↻<br>Bitte das Handy ins Hochformat drehen.</div></div>
+</div>
+
+<script src="js/spiel.js?v=202612260045"></script>
+</body>
+</html>

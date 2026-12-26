@@ -1,0 +1,178 @@
+/* Haus der dreizehn Uhren – Ergänzungen zu style.css (Hausplan, Brief, neue Rätselarten, Minispiele) */
+
+/* Titel ist länger als in Teil 1 */
+.logo-top { font-size: clamp(1.7rem, 7.4vw, 2.6rem); line-height: 1.08; }
+
+/* Hausplan: Stockwerke als kleine senkrechte Schilder, seitlich wischbar */
+#trainmap { justify-content: safe center; }
+#trainmap .wagon { flex: 0 0 auto; width: 56px; min-width: 56px; font-size: .68rem; }
+#trainmap .wagon svg { width: 40px; height: 20px; }
+.floor {
+  flex: 0 0 auto; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center;
+  font-size: .58rem; font-weight: bold; letter-spacing: .04em; color: var(--gold-light); padding: 0 1px;
+}
+@media (orientation: landscape) and (min-width: 1100px) { #trainmap .wagon { width: 64px; } }
+
+/* Bewegung in den gezeichneten Räumen */
+.dreht { animation: dreht 24s linear infinite; }
+@keyframes dreht { to { transform: rotate(360deg); } }
+.pendel { animation: pendel 1s ease-in-out infinite alternate; }
+@keyframes pendel { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+.flamme { animation: flamme .9s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes flamme { from { transform: scale(1, .94); } to { transform: scale(.95, 1.06); } }
+
+/* Der zweite Brief */
+#brief { background: radial-gradient(circle at 50% 35%, #4a2a16, #140a06 80%); display: flex; align-items: center; justify-content: center; padding: 14px; }
+.br-blatt {
+  position: relative; width: min(100%, 560px); max-height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  background: #f7edd3; color: var(--ink); border-radius: 4px; padding: 22px 26px 18px;
+  font-family: var(--font-title); font-size: clamp(.98rem, 3.9vw, 1.16rem); line-height: 1.45;
+  box-shadow: 0 10px 40px rgba(0,0,0,.7), inset 0 0 60px rgba(160,110,50,.28);
+}
+.br-blatt p { margin: 0 0 .75em; }
+.br-blatt .br-m { font-size: 2rem; font-style: italic; margin: 0; }
+.br-fuss { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.br-fuss svg { width: 130px; height: 58px; flex: none; }
+.br-btn { display: flex; justify-content: center; padding-top: 12px; font-family: var(--font); }
+
+/* fünf Plätze nebeneinander (Zimmer in der Galerie) */
+.slots.fuenf { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.slots.fuenf .slot-label { font-size: .7rem; }
+.slots.fuenf .chip { font-size: .6rem; }
+
+/* Bücher ordnen */
+.od-shelf { display: flex; gap: 3px; width: 100%; max-width: 560px; padding: 10px 8px 14px; background: #2a1810; border: 6px solid #6b3e22; border-radius: 6px; }
+.od-book {
+  flex: 1 1 0; min-width: 0; height: 250px; padding: 6px 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  border: 2px solid var(--ink); border-radius: 4px 4px 2px 2px; color: #fff3d6; cursor: pointer; font-family: var(--font-title);
+  box-shadow: inset 4px 0 0 rgba(255,255,255,.18), inset -4px 0 0 rgba(0,0,0,.2);
+}
+.od-book b { font-size: 1.35rem; color: var(--gold-light); }
+.od-book span { writing-mode: vertical-rl; font-size: .95rem; white-space: nowrap; }
+.od-book i { font: bold .82rem var(--font); letter-spacing: -.02em; }
+.od-book.sel { transform: translateY(-10px); box-shadow: 0 0 0 4px var(--gold-light); }
+
+/* Umfüllen */
+.pr-jugs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 460px; }
+.pr-jug { border: 3px solid transparent; border-radius: 14px; background: rgba(255,255,255,.35); padding: 4px; cursor: pointer; color: var(--ink); font-size: 1.05rem; }
+.pr-jug svg { width: 100%; height: auto; max-height: 30vh; display: block; }
+.pr-jug.sel { border-color: #e8463a; background: var(--gold-light); transform: translateY(-4px); }
+
+/* Rohre, Spiegel, Labyrinth */
+.pp-pic, .mr-pic { max-width: 520px; }
+.pp-r { transition: transform .18s; transform-origin: 30px 30px; }
+.mr-m { transition: transform .15s; }
+.mz { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+.mz-pic { max-width: min(400px, 46vh); }
+#mzP { transition: transform .12s; }
+.mz-pad { display: grid; grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(2, 50px); gap: 6px; }
+.mz-b { border: 2px solid var(--ink); border-radius: 12px; background: var(--paper); color: var(--ink); font-size: 1.2rem; box-shadow: 0 3px 0 var(--ink); cursor: pointer; padding: 0; }
+.mz-b:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.mz-b.d0 { grid-area: 1 / 2; } .mz-b.d3 { grid-area: 2 / 1; } .mz-b.d2 { grid-area: 2 / 2; } .mz-b.d1 { grid-area: 2 / 3; }
+
+/* Melodie */
+.ml-info { text-align: center; }
+.ml-dots { display: flex; justify-content: center; gap: 5px; margin-top: 6px; }
+.ml-dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); background: #fffaf0; }
+.ml-dots i.gap { margin-right: 10px; }
+.ml-dots i.ok { background: #5fa56a; }
+.ml-keys { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; width: 100%; max-width: 480px; }
+.ml-k { height: 150px; border: 3px solid var(--ink); border-radius: 10px; background: linear-gradient(#fffdf6 0 45%, var(--c) 45%); cursor: pointer; padding: 0 0 14px; display: flex; align-items: flex-end; justify-content: center; font-size: 1.9rem; color: #fff; box-shadow: 0 5px 0 var(--ink); text-shadow: 0 2px 2px rgba(0,0,0,.6); }
+.ml-k.on { background: var(--c); transform: translateY(4px) scale(1.04); box-shadow: 0 0 0 5px #fff6c8, 0 0 26px 10px var(--c); }
+
+/* Zifferblatt */
+.dl-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+.dl-svg { width: min(100%, 380px, 50vh); display: block; }
+.dl-sum { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; min-height: 34px; }
+.dl-sum span { padding: 4px 10px; border: 2px solid var(--ink); border-radius: 14px; font-size: .88rem; background: #fffaf0; }
+
+/* Uhren als Geheimschrift */
+.dc-cell small svg { width: 46px; height: 46px; display: block; }
+/* gewählte Uhr nochmals gross, damit man die Minuten zählen kann */
+.dc-gross { flex: none; }
+.dc-gross svg { width: 150px; height: 150px; display: block; }
+/* grosse Uhr und Buchstaben kleben zusammen unten, damit man beides gleichzeitig sieht */
+.dc-unten { position: sticky; bottom: -10px; z-index: 2; width: 100%; max-width: 474px; display: flex; flex-direction: column; align-items: center; padding-top: 6px; background: #ecca85; border-radius: 10px; }
+.dc-unten .dc-keys { position: static; }
+.dc-words.wrap .dc-cell { scroll-margin: 12px 0 345px; }
+/* Tresor gross über den Zahlenrädchen statt winzig daneben */
+@media (orientation: portrait) and (max-width: 600px) and (min-height: 721px) {
+  .code-wrap { flex-direction: column; }
+  .code-wrap .pz-art { flex: none; width: 100%; }
+}
+.uhren-reihe { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+
+/* Minispiele */
+.mg-pic { width: min(100%, 460px); align-self: center; touch-action: none; display: block; }
+.mg-row { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.mg-uhren { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: min(100%, 460px); align-self: center; }
+.mg-uhr { border: 0; background: none; padding: 0; cursor: pointer; }
+.mg-uhr svg { width: 100%; height: auto; display: block; }
+.mg-uhr.tot { filter: grayscale(1) brightness(.6); }
+.mg-ofen { position: relative; width: min(100%, 460px); height: 46px; align-self: center; border: 3px solid var(--ink); border-radius: 23px; overflow: hidden; background: linear-gradient(90deg, #f6ead0, #e9b25c 55%, #7a3a1a 85%, #20110a); }
+.mg-ofen i { position: absolute; top: 0; bottom: 0; background: rgba(95,165,106,.75); border: solid #fff; border-width: 0 3px; }
+.mg-ofen b { position: absolute; top: -3px; bottom: -3px; width: 6px; margin-left: -3px; background: #e8463a; }
+
+/* Niedrige Handy-Bildschirme */
+@media (orientation: portrait) and (max-height: 720px) and (max-width: 600px) {
+  .od-book { height: 200px; }
+  .dc-keys button { height: 40px; }
+  .dc-gross svg { width: 110px; height: 110px; }
+  .od-book span { font-size: .82rem; }
+  .ml-k { height: 110px; }
+  .mz-pic { max-width: 38vh; }
+  .dl-svg { width: min(100%, 42vh); }
+  .slot { min-height: 118px; }
+  .mz-pad { grid-template-rows: repeat(2, 46px); }
+}
+/* Tablet quer: Steuerkreuz neben das Labyrinth */
+@media (orientation: landscape) and (min-width: 760px) {
+  .mz { flex-direction: row; justify-content: center; }
+  .mz-pic { max-width: min(420px, 62vh); flex: 0 1 auto; }
+  .dl-svg { width: min(100%, 420px, 58vh); }
+  .pp-pic, .mr-pic { flex: 0 1 auto; width: min(100%, 84vh); }
+  .pr-jug svg { max-height: 46vh; }
+}
+/* ===== Tablet (hoch und quer): alles ohne Scrollen sichtbar, grössere Tasten ===== */
+.kp-wrap, .kp-feld { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+@media (min-width: 700px) {
+  /* Bild links, Zahlentasten rechts */
+  .kp-wrap { flex-direction: row; justify-content: center; gap: 18px; }
+  .kp-wrap .pz-art { flex: 0 1 420px; min-width: 0; }
+  .kp-feld { flex: none; width: auto; }
+  /* breitere Buchstabentasten und Felder */
+  .dc-keys { grid-template-columns: repeat(9, minmax(0, 58px)); max-width: 570px; }
+  .dc-keys button { height: 50px; font-size: 1.2rem; }
+  .dc-words:not(.wrap) .dc-cell { flex-basis: 46px; }
+  /* grosse Uhr neben den Tasten statt darüber */
+  .dc-unten { flex-direction: row; justify-content: center; gap: 10px; max-width: none; padding: 6px 8px 0; }
+  .dc-unten .dc-gross { min-width: 120px; }
+  .dc-gross svg { width: 120px; height: 120px; }
+  .dc-words.wrap .dc-cell { scroll-margin: 12px 0 200px; }
+}
+@media (min-width: 700px) and (orientation: portrait) {
+  /* alle Zimmer in der Leiste sichtbar */
+  #trainmap { gap: 2px; }
+  #trainmap .wagon { width: 50px; min-width: 50px; }
+  .pics:not(.single) { flex-direction: row; align-items: flex-start; }
+  .pics:not(.single) .pic { flex: 1 1 0; }
+  .pics.single .pic { max-width: min(560px, 44vh); }
+  .mz { flex-direction: row; justify-content: center; }
+  .pz-text { padding: 10px 14px; line-height: 1.34; }
+  .pz-text li { margin: 1px 0; }
+  .tb-art svg { height: min(158px, 12vh); }
+  .pz-body { gap: 8px; }
+  .mz-pic { max-width: min(440px, 42vh); flex: 0 1 auto; }
+  .blocks-pic { max-width: min(480px, 38vh); }
+  .dl-svg { width: min(100%, 440px, 34vh); }
+  .opt-art svg { max-height: min(150px, 9.6vh); }
+  .ref-sample svg { width: min(140px, 13vh) !important; height: min(140px, 13vh); }
+}
+@media (orientation: landscape) and (min-width: 760px) {
+  .pics.single { justify-content: center; }
+  .pz-play .pics.single .pic { flex: 0 1 auto; max-width: min(640px, calc((100vh - 325px) * 1.19)); }
+  .blocks-pic { max-width: min(480px, 55vh); }
+  .dl-svg { width: min(100%, 420px, 48vh); }
+  .opts.cols3 .opt-art svg { max-height: min(150px, 14vh); }
+}
+@media (prefers-reduced-motion: reduce) { .dreht, .pendel, .flamme { animation: none !important; } }
