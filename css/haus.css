@@ -12,6 +12,13 @@
   font-size: .58rem; font-weight: bold; letter-spacing: .04em; color: var(--gold-light); padding: 0 1px;
 }
 @media (orientation: landscape) and (min-width: 1100px) { #trainmap .wagon { width: 64px; } }
+/* Tablet quer: Leiste und Knöpfe schmaler, damit möglichst alle Zimmer sichtbar sind */
+@media (orientation: landscape) and (min-width: 760px) and (max-width: 1240px) {
+  #topbar { gap: 6px; }
+  #hud { gap: 5px; }
+  #trainmap { gap: 1px; }
+  #trainmap .wagon { width: 45px; min-width: 45px; font-size: .62rem; }
+}
 
 /* Bewegung in den gezeichneten Räumen */
 .dreht { animation: dreht 24s linear infinite; }

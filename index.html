@@ -1,18 +1,22 @@
 <!DOCTYPE html>
-<html lang="de-CH">
+<html lang="de-CH" data-offline="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#1b2440">
 <meta name="color-scheme" content="only light">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="13 Uhren">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Das Haus der dreizehn Uhren – Melanie &amp; Michael ermitteln</title>
-<script src="js/laden.js?v=202612260215"></script>
-<link rel="stylesheet" href="css/style.css?v=202612260215">
-<link rel="stylesheet" href="css/haus.css?v=202612260215">
+<script src="js/laden.js?v=202612260310"></script>
+<link rel="stylesheet" href="css/style.css?v=202612260310">
+<link rel="stylesheet" href="css/haus.css?v=202612260310">
 </head>
 <body>
 <div id="app">
@@ -25,13 +29,12 @@
       <div class="menu-buttons">
         <button id="m-continue" class="btn btn-gold" hidden>Weiterspielen</button>
         <button id="m-new" class="btn btn-gold">Neues Spiel</button>
-        <button id="m-extras" class="btn" hidden>Extras</button>
-        <button id="m-intro" class="btn">Trailer ansehen</button>
-        <button id="m-sound" class="btn">Ton: an</button>
-        <button id="m-reset" class="btn btn-small" hidden>Spielstand löschen</button>
+        <div class="menu-reihe"><button id="m-extras" class="btn" hidden>Extras</button><button id="m-intro" class="btn">Trailer</button></div>
+        <div class="menu-reihe"><button id="m-sound" class="btn">Ton: an</button><button id="m-voll" class="btn" hidden>Vollbild</button></div>
+        <div class="menu-reihe"><button id="m-app" class="btn btn-small">Als App speichern</button><button id="m-reset" class="btn btn-small" hidden>Spielstand löschen</button></div>
       </div>
       <p id="m-teil1" class="menu-teil"></p>
-      <p class="menu-foot">5 Kapitel · 31 Rätsel · Version 0.6</p>
+      <p class="menu-foot">5 Kapitel · 31 Rätsel · Version 0.7</p>
     </div>
   </section>
 
@@ -87,6 +90,6 @@
   <div id="rotate-hint"><div>📱↻<br>Bitte das Handy ins Hochformat drehen.</div></div>
 </div>
 
-<script src="js/spiel.js?v=202612260215"></script>
+<script src="js/spiel.js?v=202612260310"></script>
 </body>
 </html>

@@ -907,3 +907,14 @@ button { font-family: inherit; touch-action: manipulation; }
 .pz-head { padding-left: calc(10px + env(safe-area-inset-left, 0px)); padding-right: calc(10px + env(safe-area-inset-right, 0px)); }
 .pz-foot { padding-left: calc(10px + env(safe-area-inset-left, 0px)); padding-right: calc(10px + env(safe-area-inset-right, 0px)); }
 .modal-wrap { padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+
+/* ===== Vollbild und App ===== */
+.menu-reihe { display: flex; gap: 10px; }
+.menu-reihe .btn { flex: 1 1 0; min-width: 0; padding-left: 8px; padding-right: 8px; }
+.menu-reihe .btn-small { font-size: .82rem; line-height: 1.15; }
+@media (max-width: 420px) { .menu-reihe .btn { font-size: .95rem; padding-left: 4px; padding-right: 4px; } .menu-reihe .btn-small { font-size: .8rem; padding-left: 20px; padding-right: 20px; } }
+/* Handy: oben ist kein Platz für den Knopf, dort steht er im Hauptmenü */
+@media (max-width: 699px) { #btn-voll { display: none; } }
+/* App auf dem iPad: Uhrzeit und Akku liegen über dem Spiel, darum oben Platz lassen */
+.fin { padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
+.ex { padding-top: calc(10px + env(safe-area-inset-top, 0px)); }

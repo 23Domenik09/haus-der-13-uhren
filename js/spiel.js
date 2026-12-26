@@ -609,7 +609,7 @@ AE.DATA.bilderEigen = {
   };
 
   /* ---------- Gemalte Bilder (aus data/bilder.js), sonst SVG-Zeichnung ---------- */
-  /* Melanie, Michael, Knöpfe, Rahmen usw. kommen aus Teil 1 (../data/bilder.js), alles Neue aus data/bilder.js */
+  /* Melanie, Michael, Knöpfe, Rahmen usw. kommen aus Teil 1 (dessen data/bilder.js), alles Neue aus data/bilder.js */
   const EIGEN = 'assets/bilder/spiel/', GETEILT = 'assets/bilder/spiel/';
   const ARTEN = ['raeume', 'figuren', 'objekte', 'oberflaeche'];
   let alle = null;
@@ -5914,6 +5914,98 @@ AE.DATA.stimme = {
     AE.$('#intro-skip').onclick = () => { AE.Audio.sfx('tap'); finish(); };
     run(t).then(finish).catch((e) => { if (!t.cancel) { if (window.console) console.error('Trailer', e); finish(); } });
   };
+})();
+;
+/* Vollbild, "Als App speichern" und Spielen ohne Internet.
+   Gemeinsame Datei für beide Spiele (Teil 2 bindet sie von hier ein). */
+(function () {
+  const A = AE.App = {};
+  const root = document.documentElement;
+  const mq = (m) => !!(window.matchMedia && matchMedia('(display-mode: ' + m + ')').matches);
+  // Vom Startbildschirm geöffnet? Dann läuft das Spiel schon als App (nur beim Start prüfen, der Vollbild-Knopf ändert diesen Wert auch)
+  const alsApp = navigator.standalone === true || mq('standalone') || mq('fullscreen');
+  const ua = navigator.userAgent;
+  const iPad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const iOS = iPad || /iPhone|iPod/.test(ua);
+  let angebot = null;   // Installations-Angebot des Browsers (Chrome, Edge, Samsung)
+
+  /* ---------- Vollbild ---------- */
+  const an = root.requestFullscreen || root.webkitRequestFullscreen;
+  const aus = document.exitFullscreen || document.webkitExitFullscreen;
+  const moeglich = !alsApp && !!an && !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  const istVoll = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  A.istVoll = istVoll;
+
+  A.umschalten = async function () {
+    try {
+      if (istVoll()) await aus.call(document);
+      else await an.call(root, { navigationUI: 'hide' });
+    } catch (e) {
+      AE.toast('Vollbild geht in diesem Browser leider nicht.', 2600);
+    }
+  };
+
+  const INK = '#3a2a20';
+  const bild = (voll) => `<svg viewBox="0 0 28 28"><path d="${voll
+    ? 'M11 5 V11 H5 M17 5 V11 H23 M11 23 V17 H5 M17 23 V17 H23'
+    : 'M5 11 V5 H11 M17 5 H23 V11 M23 17 V23 H17 M11 23 H5 V17'}" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+  function zeigen() {
+    const v = istVoll(), m = AE.$('#m-voll'), h = AE.$('#btn-voll');
+    if (m) { m.hidden = !moeglich; m.textContent = v ? 'Vollbild aus' : 'Vollbild'; }
+    if (h) { h.innerHTML = bild(v); h.setAttribute('aria-label', v ? 'Vollbild beenden' : 'Vollbild'); }
+    const a = AE.$('#m-app');
+    if (a) a.hidden = alsApp;
+  }
+
+  /* ---------- Als App speichern ---------- */
+  function anleitung() {
+    const stand = '<br><br>Dein jetziger Spielstand wird dabei nicht übernommen. Speichere das Spiel darum am besten, bevor du anfängst.';
+    if (iOS) {
+      return 'So geht es in Safari:<br><b>1.</b> Tippe auf das Teilen-Symbol (Viereck mit Pfeil nach oben).'
+        + '<br><b>2.</b> Wähle «Zum Home-Bildschirm» und dann «Hinzufügen».<br><b>3.</b> Öffne das Spiel über das neue Symbol.' + stand;
+    }
+    if (/Android/.test(ua)) {
+      return 'So geht es in Chrome:<br><b>1.</b> Tippe oben rechts auf die drei Punkte.'
+        + '<br><b>2.</b> Wähle «Zum Startbildschirm hinzufügen» oder «App installieren».<br><b>3.</b> Öffne das Spiel über das neue Symbol.';
+    }
+    return 'In Chrome oder Edge: Klicke rechts in der Adresszeile auf das Symbol zum Installieren. Danach startet das Spiel in einem eigenen Fenster.';
+  }
+
+  A.speichern = async function () {
+    if (angebot) {
+      const e = angebot;
+      angebot = null;
+      e.prompt();
+      return;
+    }
+    await AE.modal('Als App speichern', anleitung(), [{ label: 'Verstanden', cls: 'btn-gold', value: true }]);
+  };
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); angebot = e; });
+
+  /* ---------- Ohne Internet (nur in der hochgeladenen Fassung, siehe werkzeuge/) ---------- */
+  function offline() {
+    if (!root.hasAttribute('data-offline') || !('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.register('sw.js').catch(() => { /* Spiel läuft trotzdem, einfach nur mit Internet */ });
+    // bereit = alle Dateien sind auf dem Gerät
+    navigator.serviceWorker.ready.then(() => {
+      const f = AE.$('.menu-foot');
+      if (f && !f.querySelector('.off')) f.insertAdjacentHTML('beforeend', '<span class="off"><br>✓ Auch ohne Internet spielbar</span>');
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const tipp = (el, fn) => { if (el) el.addEventListener('click', () => { AE.Audio.init(); AE.Audio.sfx('tap'); fn(); }); };
+    if (moeglich) {
+      AE.$('#btn-sound').insertAdjacentHTML('afterend', '<button id="btn-voll" class="icon-btn"></button>');
+      tipp(AE.$('#btn-voll'), A.umschalten);
+    }
+    tipp(AE.$('#m-voll'), A.umschalten);
+    tipp(AE.$('#m-app'), A.speichern);
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach((n) => document.addEventListener(n, zeigen));
+    zeigen();
+  });
+  window.addEventListener('load', offline);
 })();
 ;
 /* Haus der dreizehn Uhren – Start, Hauptmenü und der zweite Brief */
