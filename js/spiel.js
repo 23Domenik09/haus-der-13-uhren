@@ -5945,6 +5945,21 @@ AE.DATA.stimme = {
     ['continue', 'reset', 'extras'].forEach((n) => { AE.$('#m-' + n).hidden = !has; });
     AE.$('#m-new').classList.toggle('btn-gold', !has);
     AE.$('#m-sound').textContent = 'Ton: ' + (AE.settings.sound ? 'an' : 'aus');
+    teil1Hinweis();
+  }
+
+  /* Hinweis im Menü: Bonus für Teil 1 (beide Spiele liegen auf derselben Seite, darum sieht Teil 2 den Spielstand von Teil 1) */
+  function teil1Hinweis() {
+    const box = AE.$('#m-teil1');
+    if (!box) return;
+    let t1 = null, t2 = null;
+    try { t1 = JSON.parse(localStorage.getItem('alpenexpress-save-v1')); } catch (e) { t1 = null; }
+    try { t2 = AE.loadState(); } catch (e) { t2 = null; }
+    const geloest = !!(t1 && t1.gameFinished), erhalten = !!(t2 && t2.flags && t2.flags.bonus_teil1);
+    if (erhalten) box.innerHTML = '✓ Bonus für den Alpen-Express erhalten';
+    else if (geloest) box.innerHTML = '✓ Alpen-Express gelöst: Beim Spielen gibt es <b>3 Bonus-Münzen</b>!';
+    else box.innerHTML = 'Teil 1 schon gespielt? Wer den <b>Alpen-Express</b> löst, bekommt hier <b>3 Bonus-Münzen</b>.'
+      + '<br><a class="menu-teil-link" href="https://23domenik09.github.io/alpen-express/">Teil 1 spielen ▸</a>';
   }
 
   /* Der zweite Brief, danach das kurze Gespräch im Zug */
@@ -6011,6 +6026,7 @@ AE.DATA.stimme = {
       AE.state = AE.loadState();
       if (!AE.state.introSeen) { startNew(); return; }
       AE.Game.start();
+      teil1Bonus();
     });
     on('#m-extras', () => { AE.state = AE.loadState(); AE.Extras.open(); });
     on('#m-intro', () => AE.Intro.play(() => M.toMenu()));

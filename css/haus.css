@@ -176,3 +176,7 @@
   .opts.cols3 .opt-art svg { max-height: min(150px, 14vh); }
 }
 @media (prefers-reduced-motion: reduce) { .dreht, .pendel, .flamme { animation: none !important; } }
+
+/* Hinweis auf Teil 1 im Hauptmenü */
+.menu-teil { margin: 14px 0 0; padding: 8px 10px; font-size: .85rem; line-height: 1.4; border-top: 1px solid rgba(120, 80, 40, .25); }
+.menu-teil-link { display: inline-block; margin-top: 4px; font-weight: bold; color: #8a2a1e; text-decoration: none; border-bottom: 1px solid currentColor; }
