@@ -3875,7 +3875,7 @@ AE.DATA.stimme = {
       el.innerHTML = `<div class="pic slide-pic"><svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
           <defs><g id="slArt">${cfg.art()}</g></defs><rect width="300" height="300" fill="#2a1d14"/>
           <g id="slTiles">${[...Array(B).keys()].map((t) => `<g class="sl-tile" data-t="${t}"><svg width="${S}" height="${S}" viewBox="${(t % n) * S} ${Math.floor(t / n) * S} ${S} ${S}">${use('slArt')}</svg><rect class="sl-edge" width="${S}" height="${S}" rx="3"/></g>`).join('')}</g>
-          <g id="slFull" opacity="0" style="transition:opacity .6s">${use('slArt')}</g></svg></div>
+          <g id="slFull" opacity="0" pointer-events="none" style="transition:opacity .6s">${use('slArt')}</g></svg></div>
         <div class="found-count">Züge: <span id="sl-m">0</span></div>`;
       const place = () => pos.forEach((t, c) => {
         if (t === B) return;

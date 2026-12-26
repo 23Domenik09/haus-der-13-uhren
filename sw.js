@@ -1,6 +1,6 @@
 /* Spielen ohne Internet. Diese Datei wird automatisch erstellt (werkzeuge/app-dateien.ps1), nicht von Hand ändern.
    Beim ersten Besuch werden alle Spieldateien auf dem Gerät gespeichert. Nach einem Update werden nur geänderte Dateien neu geholt. */
-const STAND = '202612260310';
+const STAND = '202612261430';
 const CACHE = 'haus-der-13-uhren-dateien';
 const DATEIEN = {
   'assets/bilder/spiel/figuren/beat.png': '90aaea053b',
@@ -84,9 +84,9 @@ const DATEIEN = {
   'icon-192.png': '928111acdd',
   'icon-32.png': '9c8735d085',
   'icon-512.png': 'd87f2090f9',
-  'index.html': '4854911d7c',
+  'index.html': '3e0b3fc264',
   'js/laden.js': '5dbcff6536',
-  'js/spiel.js': '644f0401fd',
+  'js/spiel.js': '172e894914',
   'manifest.webmanifest': '475bb0a137'
 };
 const BASIS = new URL('./', self.location).href;
